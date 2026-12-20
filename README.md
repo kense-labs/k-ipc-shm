@@ -1,6 +1,6 @@
 # k-ipc-shm
 
-K1104 · 共享环形队列 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1104 · 共享环形队列 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 共享内存环形队列槽位分配器，维护头尾回绕与对端存活状态，满环或对端退出时拒绝写入。
 
@@ -11,7 +11,7 @@ K1104 · 共享环形队列 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import ipc_shm;`：
 
 ```sh
-k add kense-labs/k-ipc-shm --version "^0.1.0"
+k add kense-labs/k-ipc-shm --version "^0.1.1"
 k lock
 k audit
 ```
