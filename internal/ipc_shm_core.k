@@ -1,4 +1,4 @@
-namespace core;
+namespace ipc_shm_core;
 
 import std;
 

@@ -1,7 +1,7 @@
 namespace ipc_shm;
 
 import std;
-import .internal.core;
+import .internal.ipc_shm_core;
 
 struct ShmRing {
     cap:        i64  = 4,
@@ -35,7 +35,7 @@ fn get_slot(q: ShmRing&, payload_bytes: i64) -> SlotClaim {
     }
     let idx = q.tail;
     let seq = q.next_seq;
-    q.tail = core::advance(q.tail, q.cap);
+    q.tail = ipc_shm_core::advance(q.tail, q.cap);
     q.len += 1;
     q.next_seq += 1;
     return SlotClaim { ok: true, rc: 0, slot_idx: idx, seq: seq };
