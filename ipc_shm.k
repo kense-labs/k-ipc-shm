@@ -20,13 +20,13 @@ struct SlotClaim {
     seq:      i64  = 0,
 }
 
-fn shm_diagnostic(rc: i64) -> const u8[:] {
+inline fn shm_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "payload exceeds shared ring slot size"; }
     return "shared ring full or peer exited";
 }
 
-fn get_slot(q: ShmRing&, payload_bytes: i64) -> SlotClaim {
+inline fn get_slot(q: ShmRing&, payload_bytes: i64) -> SlotClaim {
     if payload_bytes < 0 || payload_bytes > q.slot_bytes {
         return SlotClaim { ok: false, rc: 1, .. };
     }
